@@ -26,6 +26,8 @@ Set `ADMIN_SECRET_HASH` to a unique IOS XE type 9 secret hash in the private cop
 
 [Cisco IOS XE ZTP example](https://developer.cisco.com/codeexchange/github/repo/jeremycohoe/IOSXE-Zero-Touch-Provisioning/)
 
+Compare the [SONiC and Cumulus Linux ZTP workflows](ztp_platforms.md), DHCP settings and completion checks.
+
 ## Project 01 · Render spine and leaf configs with Jinja2
 
 From this directory, render the IOS XE example for a spine and leaf connected by an eBGP /31 link.
