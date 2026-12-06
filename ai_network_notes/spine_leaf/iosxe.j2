@@ -1,0 +1,28 @@
+hostname {{ hostname }}
+ip routing
+!
+interface Loopback0
+ ip address {{ loopback }} 255.255.255.255
+!
+{% for link in links %}
+interface {{ link.interface }}
+ description eBGP to {{ link.peer }}
+ no switchport
+ ip address {{ link.local_ip }} 255.255.255.254
+ no shutdown
+!
+{% endfor %}
+router bgp {{ asn }}
+ bgp router-id {{ loopback }}
+ no bgp default ipv4-unicast
+{% for link in links %}
+ neighbor {{ link.peer_ip }} remote-as {{ link.peer_asn }}
+{% endfor %}
+ address-family ipv4 unicast
+  network {{ loopback }} mask 255.255.255.255
+{% for link in links %}
+  neighbor {{ link.peer_ip }} activate
+{% endfor %}
+ exit-address-family
+!
+end

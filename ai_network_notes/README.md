@@ -1,6 +1,6 @@
 # Akira Yamato AI Network Notes
 
-Runnable examples for the [portfolio projects](https://akira-yamato-network-engineering.violetyak513.chatgpt.site/#projects). Use Python 3.10 or later. Projects 01–06 run locally with the standard library and simulated device data. Project 00 runs in IOS XE Guest Shell.
+Runnable examples for the [portfolio projects](https://akira-yamato-network-engineering.violetyak513.chatgpt.site/#projects). Use Python 3.10 or later. The core examples for projects 01–06 run locally with the standard library and simulated device data. Project 00 runs in IOS XE Guest Shell.
 
 Run from this directory:
 
@@ -25,3 +25,15 @@ option bootfile-name "http://192.0.2.10/ztp_example.py";
 Set `ADMIN_SECRET_HASH` to a unique IOS XE type 9 secret hash in the private copy. Confirm that VLAN 1 is the intended lab management interface. Check the DHCP reply and HTTP access log, then verify the completed configuration with `show ip ssh`, `show ip interface brief`, and `show startup-config`.
 
 [Cisco IOS XE ZTP example](https://developer.cisco.com/codeexchange/github/repo/jeremycohoe/IOSXE-Zero-Touch-Provisioning/)
+
+## Project 01 · Render spine and leaf configs with Jinja2
+
+From this directory, render the IOS XE example for a spine and leaf connected by an eBGP /31 link.
+
+```sh
+cd spine_leaf
+python3 -m pip install -r requirements.txt
+python3 generate.py --out rendered
+```
+
+Open `rendered/spine-01.cfg` and `rendered/leaf-01.cfg`. Adjust the interface names in `inventory.json` for your lab hardware. The generator writes local files for review.
